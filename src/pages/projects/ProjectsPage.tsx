@@ -27,9 +27,7 @@ const ProjectsPage = () => {
                     }}
                 />
                <Header/>
-               <div className="h-14"></div>
                <ProjectMainContent/>
-               <div className="h-28"></div>
                <Footer/>
            </div>
         </>

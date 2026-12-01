@@ -27,16 +27,15 @@ const toStickyItem = (project: ProjectCardTypes): StickyItem => ({
 });
 
 
-
 export const ProjectsSection = () => {
     const featured = getFeaturedProjects().map(toStickyItem);
 
     return (
         <section
             id="projects"
-            className="scroll-mt-20 bg-gray-950/50 px-6 py-20 backdrop-blur-[2px] lg:px-[1.6rem] lg:py-24"
+            className="scroll-mt-20 px-6 py-12 lg:px-[1.6rem] lg:py-20"
         >
-            <div className="container mx-auto max-w-6xl">
+            <div className="container mx-auto">
                 <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <span className="mb-4 block font-mono text-xs uppercase tracking-[0.15em] text-orange-400">
@@ -53,7 +52,7 @@ export const ProjectsSection = () => {
 
                 <ProjectsStickyScroll items={featured} />
 
-                <div className="mt-16 flex justify-center">
+                <div className="flex justify-center">
                     <Link
                         to="/projects"
                         className="group rounded-full border border-orange-300/40 bg-orange-400/10 px-6 py-3 text-sm font-medium text-orange-300 transition-colors hover:bg-orange-400 hover:text-gray-900"

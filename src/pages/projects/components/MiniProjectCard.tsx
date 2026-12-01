@@ -28,7 +28,7 @@ export const MiniProjectCard = ({
             {img && img !== "" ? (
                 <div className="w-full aspect-video overflow-hidden">
                     <img
-                        src={`${import.meta.env.BASE_URL}${img}`}
+                        src={`${import.meta.env.BASE_URL}${img.replace(/^\//, "")}`}
                         alt={`${projectName} preview`}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -61,9 +61,9 @@ export const MiniProjectCard = ({
                 {tags && tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-5">
                         {tags.slice(0, 4).map((tag) => (
-                            <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-gray-300">
-                                {tag}
-                            </span>
+                            <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-gray-300">
+        {tag}
+    </span>
                         ))}
                     </div>
                 )}

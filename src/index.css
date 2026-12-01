@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "@radix-ui/themes/styles.css";
 
+html { font-size: 100%; }
+@media (min-width: 1920px) { html { font-size: 112.5%; } }
+@media (min-width: 2400px) { html { font-size: 125%; } }
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

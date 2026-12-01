@@ -12,7 +12,7 @@ export const NavDesktop = ({ routes }: { routes: Array<{ title: string; path: st
                     <li key={title} className="relative">
                         <Link
                             to={path}
-                            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] transition-all duration-200 ${
+                            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-[0.8125rem] transition-all duration-200 ${
                                 isActive
                                     ? "text-orange-300"
                                     : "text-gray-400 hover:text-orange-300 hover:bg-orange-500/10"

@@ -85,10 +85,15 @@ export const ProjectsStickyScroll = ({ items }: Props) => {
 
             {/* Desktop */}
             <div ref={ref} className="relative hidden lg:block">
-                <div className="grid grid-cols-2 gap-16">
-                    <div className="py-[10vh]">
+                <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 xl:gap-20">
+
+                    {/* Text column */}
+                    <div className="py-[15vh]">
                         {items.map((item, i) => (
-                            <div key={item.title} className="flex min-h-[70vh] flex-col justify-center">
+                            <div
+                                key={item.title}
+                                className="flex min-h-[min(70vh,44rem)] flex-col justify-center"
+                            >
                                 <motion.div
                                     animate={{ opacity: active === i ? 1 : 0.35 }}
                                     transition={{ duration: 0.35 }}
@@ -96,19 +101,19 @@ export const ProjectsStickyScroll = ({ items }: Props) => {
                                 >
                                     {item.badge && (
                                         <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-orange-400/15 px-3 py-1 font-mono text-xs text-orange-300">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
                                             {item.badge}
-                                        </span>
+                            </span>
                                     )}
 
                                     <h3
-                                        className="mb-3 text-3xl text-gray-100"
+                                        className="mb-3 text-3xl text-gray-100 xl:text-4xl"
                                         style={{ fontFamily: "'DM Serif Display', serif" }}
                                     >
                                         {item.title}
                                     </h3>
 
-                                    <p className="mb-5 max-w-md text-base leading-relaxed text-gray-400">
+                                    <p className="mb-5 max-w-xl text-base leading-relaxed text-gray-400">
                                         {item.description}
                                     </p>
 
@@ -118,8 +123,8 @@ export const ProjectsStickyScroll = ({ items }: Props) => {
                                                 key={tech}
                                                 className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300"
                                             >
-                                                {tech}
-                                            </span>
+                                    {tech}
+                                </span>
                                         ))}
                                     </div>
 
@@ -129,22 +134,25 @@ export const ProjectsStickyScroll = ({ items }: Props) => {
                         ))}
                     </div>
 
+                    {/* Sticky image column */}
                     <div>
-                        <div className="sticky top-24 h-[60vh] overflow-hidden rounded-2xl border border-white/10 bg-gray-900/50 backdrop-blur">
-                            {items.map((item, i) => (
-                                <motion.div
-                                    key={item.title}
-                                    className="absolute inset-0"
-                                    animate={{
-                                        opacity: active === i ? 1 : 0,
-                                        scale: active === i ? 1 : 0.97,
-                                    }}
-                                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                                    style={{ pointerEvents: active === i ? "auto" : "none" }}
-                                >
-                                    {item.content}
-                                </motion.div>
-                            ))}
+                        <div className="sticky top-0 flex h-screen items-center">
+                            <div className="relative aspect-[16/10] max-h-[70vh] w-full overflow-hidden rounded-2xl border border-white/10 bg-gray-900/50 backdrop-blur">
+                                {items.map((item, i) => (
+                                    <motion.div
+                                        key={item.title}
+                                        className="absolute inset-0"
+                                        animate={{
+                                            opacity: active === i ? 1 : 0,
+                                            scale: active === i ? 1 : 0.97,
+                                        }}
+                                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                                        style={{ pointerEvents: active === i ? "auto" : "none" }}
+                                    >
+                                        {item.content}
+                                    </motion.div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
